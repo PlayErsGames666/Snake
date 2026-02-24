@@ -1,6 +1,7 @@
 import pygame
 import random
 import sys
+import cowsay
 
 # Инициализация
 pygame.init()
@@ -17,11 +18,14 @@ RED = (255, 0, 0)
 WHITE = (255, 255, 255)
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Snake Game")
+pygame.display.set_caption("PlayErsGames Snake Game")
 
 clock = pygame.time.Clock()
 font = pygame.font.SysFont(None, 35)
 
+# Шрифты
+font = pygame.font.SysFont(None, 35)
+cow_font = pygame.font.SysFont("consolas", 18)
 
 def draw_snake(snake):
     for block in snake:
@@ -32,6 +36,13 @@ def message(text, color, y_offset=0):
     msg = font.render(text, True, color)
     screen.blit(msg, [WIDTH // 4, HEIGHT // 3 + y_offset])
 
+def draw_multiline_text(text, color, start_y):
+    lines = text.split("\n")
+    y = start_y
+    for line in lines:
+        rendered = cow_font.render(line, True, color)
+        screen.blit(rendered,(50, y))
+        y += 20
 
 def game():
     snake = [[100, 100]]
@@ -101,8 +112,12 @@ def game():
 
     # Экран окончания игры
     screen.fill(BLACK)
-    message("Game Over!", RED)
-    message(f"Final Score: {score}", WHITE, 40)
+    message("Game Over!", RED, 40)
+    message(f"Final Score: {score}", WHITE, 20)
+
+    cow_text = cowsay.get_output_string("cow", "LOOOOOOOOOX")
+    draw_multiline_text(cow_text, WHITE, HEIGHT // 2 - 15)
+
     pygame.display.update()
     pygame.time.wait(3000)
 
