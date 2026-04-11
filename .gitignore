@@ -10,6 +10,11 @@ __pycache__/
 # Docker
 Dockerfile
 
+# Idea
+
+.idea
+.idea/
+
 # Distribution / packaging
 .Python
 build/
